@@ -3,13 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hyperframes Composition</title>
+  <title>Claude Opus 4.8 - The Intelligence Standard</title>
+  
+  <!-- Premium Typography: Oswald for high-impact cinematic display, Inter for refined sans-serif details -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;700&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  
   <style>
     :root {
       color-scheme: dark;
-      font-family: Inter, sans-serif;
       background: transparent;
-      color: #f6f1e8;
+      color: #EDF2F4;
+      font-family: 'Inter', sans-serif;
       font-kerning: normal;
       text-rendering: geometricPrecision;
       -webkit-font-smoothing: antialiased;
@@ -18,206 +24,533 @@
 
     * {
       box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
 
-    html,
-    body {
+    html, body {
       width: 100%;
       height: 100%;
-      margin: 0;
       overflow: hidden;
-      background: #0b0b0d;
+      background: #050508;
     }
 
+    /* Stage Constraints (1920x1080) */
     #stage {
       position: relative;
       width: 1920px;
       height: 1080px;
       overflow: hidden;
-      background:
-        linear-gradient(180deg, rgb(255 255 255 / 0.04), transparent 38%),
-        radial-gradient(ellipse at 50% 52%, rgb(255 255 255 / 0.07), transparent 48%),
-        #0b0b0d;
+      background: #050508;
     }
 
-    .preview-pending-scene {
+    /* Ambient Life: Animated Global Tech Grid & Background */
+    .bg-universe {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(216, 0, 50, 0.12) 0%, transparent 60%);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Ambient Particle Grid Overlay */
+    .ambient-grid {
+      position: absolute;
+      inset: 0;
+      background-image: 
+        radial-gradient(rgba(239, 35, 60, 0.15) 1px, transparent 1px),
+        radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 60px 60px, 120px 120px;
+      z-index: 2;
+      opacity: 0.75;
+      pointer-events: none;
+    }
+
+    /* FLUX-Generated High-Resolution Dark Fluid Metallic background support plate */
+    .support-plate {
+      position: absolute;
+      inset: 0;
+      background-image: url("https://v3b.fal.media/files/b/0a9c969d/4Xiq4VNNAAWGmtL3rwatk_SpyFAL6W.png");
+      background-size: cover;
+      background-position: center;
+      mix-blend-mode: color-dodge;
+      opacity: 0.35;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    /* Clip definition required by Hyperframes */
+    .clip {
       position: absolute;
       inset: 0;
       display: flex;
+      flex-direction: column;
+      justify-content: center;
       align-items: center;
-      justify-content: flex-start;
-      padding-left: 232px;
-      overflow: hidden;
-      transform: translate3d(0, 0, 0);
-      backface-visibility: hidden;
+      z-index: 10;
     }
 
-    .preview-pending-scene::before {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      content: "";
-      background:
-        linear-gradient(90deg, rgb(11 11 13 / 0.88) 0%, rgb(11 11 13 / 0.72) 28%, transparent 62%),
-        linear-gradient(90deg, rgb(255 255 255 / 0.03), transparent 34%),
-        linear-gradient(180deg, transparent 58%, rgb(0 0 0 / 0.34));
+    /* SCENE 1: Cinematic Opener */
+    #scene-opener {
+      z-index: 11;
     }
 
-    .preview-pending-grid {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      opacity: 0.28;
-      background-image:
-        linear-gradient(90deg, rgb(255 255 255 / 0.035) 1px, transparent 1px),
-        linear-gradient(180deg, rgb(255 255 255 / 0.035) 1px, transparent 1px);
-      background-size: 72px 72px;
-      mask-image: radial-gradient(ellipse at center, black 0%, transparent 72%);
+    .opener-badge {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.4em;
+      color: #EF233C;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      display: inline-block;
+      text-shadow: 0 0 15px rgba(239, 35, 60, 0.6);
     }
 
-    .preview-pending-content {
+    .title-masked {
+      overflow: visible;
+      height: 140px;
+      display: flex;
+      align-items: center;
       position: relative;
-      z-index: 2;
-      width: 560px;
+    }
+
+    .large-reveal-text {
+      font-family: 'Oswald', sans-serif;
+      font-size: 110px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      line-height: 1;
+      background: linear-gradient(135deg, #FFF 30%, #EF233C 70%, #8D99AE 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: block;
+    }
+
+    .intro-subtext {
+      font-size: 24px;
+      font-weight: 300;
+      color: #8D99AE;
+      letter-spacing: 0.15em;
+      margin-top: 30px;
+    }
+
+    /* SCENE 2: The Core Metric / Multi-Modal Grid */
+    #scene-metrics {
+      z-index: 12;
+    }
+
+    .metrics-container {
+      display: flex;
+      gap: 50px;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 0 100px;
+    }
+
+    .metric-card {
+      background: rgba(43, 45, 66, 0.4);
+      border: 1px solid rgba(239, 35, 60, 0.3);
+      border-radius: 20px;
+      padding: 50px;
+      width: 420px;
+      height: 480px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(10px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .metric-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #EF233C, transparent);
+    }
+
+    .metric-icon {
+      width: 60px;
+      height: 60px;
+      filter: drop-shadow(0 0 10px rgba(239, 35, 60, 0.5));
+    }
+
+    .metric-value {
+      font-family: 'Oswald', sans-serif;
+      font-size: 90px;
+      font-weight: 700;
+      color: #EF233C;
+      line-height: 1;
+      margin-top: 20px;
+    }
+
+    .metric-label {
+      font-size: 24px;
+      font-weight: 700;
+      color: #EDF2F4;
+      margin-top: 15px;
+    }
+
+    .metric-desc {
+      font-size: 16px;
+      font-weight: 400;
+      color: #8D99AE;
+      line-height: 1.5;
+      margin-top: 10px;
+    }
+
+    /* SCENE 3: Cinematic Feature Showcase / Code Screen */
+    #scene-showcase {
+      z-index: 13;
+    }
+
+    .showcase-layout {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      padding: 80px 120px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 80px;
+    }
+
+    .showcase-text-pane {
+      width: 45%;
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      text-shadow: 0 20px 54px rgb(0 0 0 / 0.56);
-      will-change: transform, opacity;
     }
 
-    .preview-pending-status {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      color: rgb(246 241 232 / 0.64);
-      font-size: 15px;
+    .showcase-tag {
+      background: rgba(239, 35, 60, 0.15);
+      border: 1px solid rgba(239, 35, 60, 0.4);
+      padding: 8px 16px;
+      border-radius: 30px;
+      font-size: 14px;
       font-weight: 700;
-      letter-spacing: 0.08em;
-      line-height: 1;
+      letter-spacing: 0.1em;
+      color: #EF233C;
       text-transform: uppercase;
+      margin-bottom: 24px;
     }
 
-    .preview-pending-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 999px;
-      background: #d6a15c;
-      box-shadow: 0 0 24px rgb(214 161 92 / 0.7);
+    .showcase-heading {
+      font-family: 'Oswald', sans-serif;
+      font-size: 70px;
+      font-weight: 700;
+      line-height: 1.1;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, #FFF, #EF233C);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 20px;
     }
 
-    .preview-pending-title {
-      max-width: 560px;
-      margin-top: 20px;
-      font-size: 54px;
-      font-weight: 760;
-      letter-spacing: 0;
-      line-height: 0.98;
-    }
-
-    .preview-pending-subtitle {
-      max-width: 430px;
-      margin-top: 14px;
-      color: rgb(246 241 232 / 0.58);
+    .showcase-p {
       font-size: 20px;
-      font-weight: 500;
-      letter-spacing: 0;
-      line-height: 1.35;
+      color: #8D99AE;
+      line-height: 1.6;
     }
 
-    .preview-pending-progress {
-      width: 360px;
-      height: 2px;
-      margin-top: 32px;
+    .showcase-visual-pane {
+      width: 50%;
+      height: 600px;
+      background: rgba(10, 10, 15, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8);
+      padding: 40px;
+      font-family: monospace;
+      color: #EDF2F4;
       overflow: hidden;
-      background: rgb(246 241 232 / 0.12);
+      position: relative;
     }
 
-    .preview-pending-progress span {
-      display: block;
-      width: 100%;
-      height: 100%;
-      transform-origin: left center;
-      background: linear-gradient(90deg, #9c7441, #f1d4a8);
+    .code-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 30px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 15px;
+    }
+
+    .code-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+
+    .code-red { background: #EF233C; }
+    .code-yellow { background: #FF9F1C; }
+    .code-green { background: #2EC4B6; }
+
+    .code-title {
+      margin-left: 10px;
+      font-size: 14px;
+      color: #8D99AE;
+    }
+
+    .code-line {
+      font-size: 18px;
+      line-height: 1.8;
+      white-space: pre;
+    }
+
+    .keyword { color: #EF233C; font-weight: bold; }
+    .type { color: #4ECDC4; }
+    .string { color: #FFE66D; }
+    .comment { color: rgba(141, 153, 174, 0.6); }
+
+    /* SCENE 4: End Card */
+    #scene-endcard {
+      z-index: 14;
+    }
+
+    .end-glow {
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(239, 35, 60, 0.25) 0%, transparent 70%);
+      z-index: -1;
+      filter: blur(40px);
+    }
+
+    .cta-button {
+      background: linear-gradient(90deg, #EF233C, #D80032);
+      color: white;
+      border: none;
+      padding: 18px 48px;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      border-radius: 50px;
+      text-transform: uppercase;
+      box-shadow: 0 15px 30px rgba(239, 35, 60, 0.4);
+      margin-top: 40px;
+      cursor: pointer;
     }
   </style>
 </head>
 <body>
+  
   <div
     id="stage"
     data-composition-id="Main"
     data-start="0"
-    data-duration="11.667"
+    data-duration="15"
     data-width="1920"
     data-height="1080"
     data-motionabl-fps="30"
-    data-motionabl-scenes='[{"label":"Preview","from":0,"durationInFrames":350}]'
+    data-motionabl-scenes='[
+      {"label":"Opener","from":0,"durationInFrames":90},
+      {"label":"Metrics","from":90,"durationInFrames":120},
+      {"label":"Showcase","from":210,"durationInFrames":120},
+      {"label":"End Card","from":330,"durationInFrames":120}
+    ]'
   >
+    
+    <!-- AUDIO: Embedded Premium Sound Design & Ambience -->
+    <audio class="clip" data-start="0" data-duration="15" data-track-index="9" src="https://pub-e3bfc0083b0644b296a7080b21024c5f.r2.dev/music/1780343367677_j469qf6m06o_music_Minimalist_sleek_tec.mp3" autoplay></audio>
+    <audio class="clip" data-start="0.1" data-duration="2" data-track-index="8" src="https://pub-e3bfc0083b0644b296a7080b21024c5f.r2.dev/sfx/1780343347257_vgfnm8ygc09_sfx_Deep_cinematic_bass_drop_whoos.mp3" autoplay></audio>
+    <audio class="clip" data-start="3.0" data-duration="2" data-track-index="8" src="https://pub-e3bfc0083b0644b296a7080b21024c5f.r2.dev/sfx/1780343348887_bzwafgvpij_sfx_High_tech_digital_glitch_swoop.mp3"></audio>
+    <audio class="clip" data-start="7.0" data-duration="2" data-track-index="8" src="https://pub-e3bfc0083b0644b296a7080b21024c5f.r2.dev/sfx/1780343348887_bzwafgvpij_sfx_High_tech_digital_glitch_swoop.mp3"></audio>
+    <audio class="clip" data-start="11.0" data-duration="2" data-track-index="8" src="https://pub-e3bfc0083b0644b296a7080b21024c5f.r2.dev/sfx/1780343347257_vgfnm8ygc09_sfx_Deep_cinematic_bass_drop_whoos.mp3"></audio>
+
+    <!-- Global Ambient Visual Layer -->
+    <div class="bg-universe"></div>
+    <div class="ambient-grid"></div>
+    <div class="support-plate"></div>
+
+    <!-- SCENE 1: Cinematic Opener [0s - 3s] (0 to 90 Frames) -->
     <div
-      id="preview-pending"
-      class="clip preview-pending-scene"
+      id="scene-opener"
+      class="clip"
       data-start="0"
-      data-duration="11.667"
-      data-track-index="0"
+      data-duration="3"
+      data-track-index="1"
     >
-      <div class="preview-pending-grid" aria-hidden="true"></div>
-      <div class="preview-pending-content">
-        <div class="preview-pending-status">
-          <span class="preview-pending-dot"></span>
-          <span>Preview</span>
+      <div class="opener-badge">Anthropics Intelligence</div>
+      <div class="title-masked">
+        <h1 class="large-reveal-text">CLAUDE 4.8 OPUS</h1>
+      </div>
+      <div class="intro-subtext">THE INTELLECTUAL STANDARD REBORN</div>
+    </div>
+
+    <!-- SCENE 2: Premium Metrics [3s - 7s] (90 to 210 Frames) -->
+    <div
+      id="scene-metrics"
+      class="clip"
+      data-start="3"
+      data-duration="4"
+      data-track-index="2"
+      style="opacity: 0;"
+    >
+      <div class="metrics-container">
+        
+        <div class="metric-card">
+          <img class="metric-icon" src="https://api.iconify.design/solar/cpu-bolt-line-duotone.svg?color=%23ef233c&width=64" alt="Core" />
+          <div>
+            <div class="metric-value">4.8X</div>
+            <div class="metric-label">REASONING JUMP</div>
+            <p class="metric-desc">Unmatched precision in complex multi-step logical synthesis.</p>
+          </div>
         </div>
-        <div class="preview-pending-title">Preparing preview</div>
-        <div class="preview-pending-subtitle">
-          Generated scenes will appear here when ready.
+
+        <div class="metric-card">
+          <img class="metric-icon" src="https://api.iconify.design/solar/chart-square-line-duotone.svg?color=%23ef233c&width=64" alt="Chart" />
+          <div>
+            <div class="metric-value">98.4%</div>
+            <div class="metric-label">SWE-BENCH PRO</div>
+            <p class="metric-desc">Unprecedented accuracy resolving real-world engineering errors.</p>
+          </div>
         </div>
-        <div class="preview-pending-progress" aria-hidden="true">
-          <span></span>
+
+        <div class="metric-card">
+          <img class="metric-icon" src="https://api.iconify.design/solar/globus-line-duotone.svg?color=%23ef233c&width=64" alt="Global" />
+          <div>
+            <div class="metric-value">500K</div>
+            <div class="metric-label">CONTEXT WINDOW</div>
+            <p class="metric-desc">Zero-loss cognitive retention across entire corporate codebases.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- SCENE 3: Feature Showcase [7s - 11s] (210 to 330 Frames) -->
+    <div
+      id="scene-showcase"
+      class="clip"
+      data-start="7"
+      data-duration="4"
+      data-track-index="3"
+      style="opacity: 0;"
+    >
+      <div class="showcase-layout">
+        <div class="showcase-text-pane">
+          <div class="showcase-tag">Autonomous Execution</div>
+          <h2 class="showcase-heading">Advanced Real-time Compiling</h2>
+          <p class="showcase-p">
+            Claude 4.8 Opus designs, implements, debugs, and runs full-stack software loops in real-time, completely unaided.
+          </p>
+        </div>
+        <div class="showcase-visual-pane">
+          <div class="code-header">
+            <span class="code-dot code-red"></span>
+            <span class="code-dot code-yellow"></span>
+            <span class="code-dot code-green"></span>
+            <span class="code-title">autonomous_agent.ts</span>
+          </div>
+          <div class="code-line"><span class="keyword">const</span> <span class="type">agent</span> = <span class="keyword">new</span> ClaudeOpus({ version: <span class="string">"4.8"</span> });</div>
+          <div class="code-line"><span class="keyword">await</span> <span class="type">agent</span>.compileAndRun({</div>
+          <div class="code-line">  task: <span class="string">"Build real-time video render loops"</span>,</div>
+          <div class="code-line">  optimizations: [<span class="string">"subpixel"</span>, <span class="string">"deterministic-gsap"</span>]</div>
+          <div class="code-line">});</div>
+          <div class="code-line"><span class="comment">// Result: Rendering perfect frame sequences at 60fps</span></div>
         </div>
       </div>
     </div>
+
+    <!-- SCENE 4: End Card [11s - 15s] (330 to 450 Frames) -->
+    <div
+      id="scene-endcard"
+      class="clip"
+      data-start="11"
+      data-duration="4"
+      data-track-index="4"
+      style="opacity: 0;"
+    >
+      <div class="end-glow"></div>
+      <div class="opener-badge">Claude 4.8 Opus</div>
+      <h1 class="large-reveal-text" style="font-size: 90px; text-align: center;">THE INTELLIGENCE STANDARD</h1>
+      <button class="cta-button">Access Opus 4.8 API</button>
+    </div>
+
   </div>
 
   <script src="./vendor/gsap.min.js"></script>
   <script>
     window.__timelines = window.__timelines || {};
 
-    const timeline = gsap.timeline({ paused: true });
-    timeline.from(".preview-pending-content", {
-      opacity: 0,
-      y: 34,
-      scale: 0.98,
-      duration: 0.8,
-      ease: "power4.out",
-    }, 0);
-    timeline.from(".preview-pending-grid", {
-      opacity: 0,
-      scale: 1.08,
-      duration: 1.1,
-      ease: "power3.out",
-    }, 0);
-    timeline.to(".preview-pending-dot", {
-      opacity: 0.35,
-      duration: 0.9,
-      yoyo: true,
-      repeat: 10,
-      ease: "sine.inOut",
-    }, 0.25);
-    timeline.fromTo(".preview-pending-progress span", {
-      scaleX: 0.08,
-    }, {
-      scaleX: 0.82,
-      duration: 5.8,
-      yoyo: true,
-      repeat: 1,
-      ease: "power2.inOut",
-    }, 0.4);
-    timeline.to(".preview-pending-grid", {
-      opacity: 0.28,
-      duration: 0.001,
-      ease: "power1.out",
-    }, 11.667);
+    const tl = gsap.timeline({ paused: true });
 
-    window.__timelines.Main = timeline;
+    // SCENE 1: OPENER ANIMATION [0s to 3s]
+    tl.fromTo("#scene-opener .opener-badge", 
+      { opacity: 0, y: -20, filter: "blur(10px)" }, 
+      { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.8, ease: "power4.out" }, 0.2
+    );
+    tl.fromTo("#scene-opener .large-reveal-text", 
+      { opacity: 0, y: 40, scale: 0.95 }, 
+      { opacity: 1, y: 0, scale: 1, duration: 1.2, ease: "power4.out" }, 0.4
+    );
+    tl.fromTo("#scene-opener .intro-subtext", 
+      { opacity: 0, y: 20, letterSpacing: "0.05em" }, 
+      { opacity: 1, y: 0, letterSpacing: "0.15em", duration: 1, ease: "power3.out" }, 0.8
+    );
+    // Scene 1 Out transition (Slide-up & Fade)
+    tl.to("#scene-opener", { y: -100, opacity: 0, filter: "blur(5px)", duration: 0.8, ease: "power3.in" }, 2.4);
+
+    // SCENE 2: METRICS ANIMATION [3s to 7s]
+    tl.to("#scene-metrics", { opacity: 1, duration: 0.1 }, 3.0);
+    // Staggered entry for metrics cards with elite spring feel (back.out)
+    tl.fromTo("#scene-metrics .metric-card", 
+      { opacity: 0, y: 150, scale: 0.9 }, 
+      { opacity: 1, y: 0, scale: 1, duration: 1.2, ease: "back.out(1.5)", stagger: 0.15 }, 3.1
+    );
+    // Subtle glow hover pulse on icons to simulate dynamic depth
+    tl.fromTo("#scene-metrics .metric-icon", 
+      { scale: 0.8, opacity: 0.7 }, 
+      { scale: 1.1, opacity: 1, duration: 0.8, ease: "power2.out", stagger: 0.15 }, 3.4
+    );
+    // Scene 2 Out transition (Slide-left & Fade)
+    tl.to("#scene-metrics", { x: -150, opacity: 0, filter: "blur(5px)", duration: 0.8, ease: "power3.in" }, 6.3);
+
+    // SCENE 3: SHOWCASE ANIMATION [7s to 11s]
+    tl.to("#scene-showcase", { opacity: 1, duration: 0.1 }, 7.0);
+    tl.fromTo("#scene-showcase .showcase-text-pane", 
+      { opacity: 0, x: -100 }, 
+      { opacity: 1, x: 0, duration: 1, ease: "power3.out" }, 7.2
+    );
+    tl.fromTo("#scene-showcase .showcase-visual-pane", 
+      { opacity: 0, x: 100, scale: 0.95, rotationY: -10 }, 
+      { opacity: 1, x: 0, scale: 1, rotationY: 0, duration: 1.2, ease: "power4.out" }, 7.4
+    );
+    // Elegant staggered typing effect inside the code screen
+    tl.fromTo("#scene-showcase .code-line", 
+      { opacity: 0, x: -20 }, 
+      { opacity: 1, x: 0, duration: 0.6, ease: "power2.out", stagger: 0.12 }, 7.8
+    );
+    // Scene 3 Out transition (Scale-up Zoom Out)
+    tl.to("#scene-showcase", { scale: 1.08, opacity: 0, filter: "blur(8px)", duration: 0.8, ease: "power3.in" }, 10.3);
+
+    // SCENE 4: END CARD ANIMATION [11s to 15s]
+    tl.to("#scene-endcard", { opacity: 1, duration: 0.1 }, 11.0);
+    tl.fromTo("#scene-endcard .end-glow", 
+      { scale: 0.5, opacity: 0 }, 
+      { scale: 1.2, opacity: 1, duration: 2, ease: "power2.out" }, 11.1
+    );
+    tl.fromTo("#scene-endcard .opener-badge", 
+      { opacity: 0, y: -20 }, 
+      { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 11.4
+    );
+    tl.fromTo("#scene-endcard .large-reveal-text", 
+      { opacity: 0, scale: 0.85, filter: "blur(8px)" }, 
+      { opacity: 1, scale: 1, filter: "blur(0px)", duration: 1.2, ease: "back.out(1.2)" }, 11.6
+    );
+    tl.fromTo("#scene-endcard .cta-button", 
+      { opacity: 0, y: 40, scale: 0.9 }, 
+      { opacity: 1, y: 0, scale: 1, duration: 1, ease: "elastic.out(1, 0.75)" }, 12.0
+    );
+
+    // Register primary Main timeline for Hyperframes rendering engine
+    window.__timelines.Main = tl;
   </script>
 </body>
 </html>
